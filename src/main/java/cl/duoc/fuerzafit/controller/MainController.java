@@ -39,6 +39,7 @@ public class MainController {
     @FXML private TextField txtDiasPresenciales;
     @FXML private TextField txtPorcentajeRemoto;
 
+    @FXML private Button btnNuevoSocio;
     @FXML private Button btnGuardar;
     @FXML private Button btnLimpiar;
     @FXML private Button btnRefrescar;
@@ -61,8 +62,83 @@ public class MainController {
     private final PlanRepository planRepository = new PlanRepository(new PlanMysqlDAO());
     private final FormularioPlanController formularioHelper = new FormularioPlanController();
     private final ObservableList<PlanEntrenamiento> datosTabla = FXCollections.observableArrayList();
-
     private boolean modoEdicion = false;
+
+    @FXML
+    private void onNuevoSocio() {
+        Dialog<Socio> dialog = new Dialog<>();
+        dialog.setTitle("Registrar nuevo socio");
+        dialog.setHeaderText("Ingresa los datos del socio");
+
+        ButtonType guardarType = new ButtonType("Guardar", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(guardarType, ButtonType.CANCEL);
+
+        TextField txtRut = new TextField();
+        txtRut.setPromptText("Ej: 18.765.432-1");
+
+        TextField txtNombre = new TextField();
+        txtNombre.setPromptText("Nombre completo");
+
+        TextField txtCorreo = new TextField();
+        txtCorreo.setPromptText("correo@ejemplo.cl");
+
+        TextField txtTelefono = new TextField();
+        txtTelefono.setPromptText("9 dígitos (ej: 912345678)");
+
+        javafx.scene.layout.GridPane grid = new javafx.scene.layout.GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.add(new Label("RUT:"), 0, 0);
+        grid.add(txtRut, 1, 0);
+        grid.add(new Label("Nombre:"), 0, 1);
+        grid.add(txtNombre, 1, 1);
+        grid.add(new Label("Correo:"), 0, 2);
+        grid.add(txtCorreo, 1, 2);
+        grid.add(new Label("Teléfono:"), 0, 3);
+        grid.add(txtTelefono, 1, 3);
+
+        dialog.getDialogPane().setContent(grid);
+
+        javafx.scene.control.Button btnGuardarDialog = (javafx.scene.control.Button) dialog.getDialogPane().lookupButton(guardarType);
+        btnGuardarDialog.addEventFilter(javafx.event.ActionEvent.ACTION, event -> {
+            try {
+                String rutIngresado = txtRut.getText() == null ? "" : txtRut.getText().trim();
+                if (!rutIngresado.isEmpty() && socioDao.buscarPorRut(rutIngresado) != null) {
+                    throw new ValidacionException("Ya existe un socio registrado con ese RUT.");
+                }
+
+                Socio nuevoSocio = new Socio(
+                        0,
+                        rutIngresado,
+                        txtNombre.getText(),
+                        txtCorreo.getText(),
+                        txtTelefono.getText()
+                );
+
+                socioDao.insertar(nuevoSocio);
+                cargarSocios();
+
+                for (Socio s : cmbSocio.getItems()) {
+                    if (s.getRut() != null && s.getRut().equalsIgnoreCase(nuevoSocio.getRut())) {
+                        cmbSocio.setValue(s);
+                        break;
+                    }
+                }
+
+                mostrarMensaje("Socio " + nuevoSocio.getNombreCompleto() + " registrado.", false);
+            } catch (ValidacionException | PersistenciaException e) {
+                event.consume();
+                mostrarAlertaError(e.getMessage());
+            } catch (Exception e) {
+                event.consume();
+                mostrarAlertaError("Error al registrar socio: " + e.getMessage());
+            }
+        });
+
+        dialog.showAndWait();
+    }
+
+
 
     @FXML
     public void initialize() {
@@ -86,7 +162,10 @@ public class MainController {
     private void configurarTabla() {
         colCodigo.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getCodigo()));
         colTipo.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getTipoPlan()));
-        colSocio.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getSocio().toString()));
+        colSocio.setCellValueFactory(cell -> {
+            Socio socio = cell.getValue().getSocio();
+            return new SimpleStringProperty(socio != null ? socio.toString() : "");
+        });
         colNombrePlan.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getNombrePlan()));
         colDuracion.setCellValueFactory(cell -> new SimpleStringProperty(String.valueOf(cell.getValue().getDuracionSemanas())));
         colValorMensual.setCellValueFactory(cell ->

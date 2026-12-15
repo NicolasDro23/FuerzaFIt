@@ -45,6 +45,9 @@ public class FormularioPlanController {
     }
 
     private int parsearEntero(String valor, String mensajeError) {
+        if (valor == null) {
+            throw new ValidacionException(mensajeError);
+        }
         try {
             return Integer.parseInt(valor.trim());
         } catch (Exception e) {
@@ -53,6 +56,9 @@ public class FormularioPlanController {
     }
 
     private double parsearDouble(String valor, String mensajeError) {
+        if (valor == null) {
+            throw new ValidacionException(mensajeError);
+        }
         try {
             return Double.parseDouble(valor.trim().replace(",", "."));
         } catch (Exception e) {

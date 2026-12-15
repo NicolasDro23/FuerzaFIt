@@ -35,7 +35,7 @@
 
     <center>
         <SplitPane dividerPositions="0.38" styleClass="main-split">
-            <!-- Panel izquierdo: Formulario de plan -->
+
             <VBox spacing="10" styleClass="panel-card">
                 <padding>
                     <Insets top="14" right="14" bottom="14" left="14"/>
@@ -53,7 +53,10 @@
                     <TextField fx:id="txtCodigo" promptText="Ej: PLN-001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
                     <Label text="Socio:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cmbSocio" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <HBox spacing="6" alignment="CENTER_LEFT" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                        <ComboBox fx:id="cmbSocio" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnNuevoSocio" text="+ Nuevo Socio" onAction="#onNuevoSocio"/>
+                    </HBox>
 
                     <Label text="Tipo de plan:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
                     <ComboBox fx:id="cmbTipoPlan" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
@@ -71,7 +74,6 @@
                     <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
                 </GridPane>
 
-                <!-- Campos específicos: PRESENCIAL -->
                 <VBox fx:id="boxPresencial" spacing="8" styleClass="subpanel-tipo" managed="false" visible="false">
                     <Label text="Parámetros Plan Presencial" styleClass="subtitulo-tipo"/>
                     <GridPane hgap="8" vgap="8">
@@ -87,7 +89,6 @@
                     </GridPane>
                 </VBox>
 
-                <!-- Campos específicos: ONLINE -->
                 <VBox fx:id="boxOnline" spacing="8" styleClass="subpanel-tipo" managed="false" visible="false">
                     <Label text="Parámetros Plan Online" styleClass="subtitulo-tipo"/>
                     <GridPane hgap="8" vgap="8">
@@ -103,7 +104,6 @@
                     </GridPane>
                 </VBox>
 
-                <!-- Campos específicos: MIXTO -->
                 <VBox fx:id="boxMixto" spacing="8" styleClass="subpanel-tipo" managed="false" visible="false">
                     <Label text="Parámetros Plan Mixto" styleClass="subtitulo-tipo"/>
                     <GridPane hgap="8" vgap="8">
@@ -127,7 +127,6 @@
                 <Label fx:id="lblMensaje" text="" wrapText="true" styleClass="mensaje-estado"/>
             </VBox>
 
-            <!-- Panel derecho: Buscador, tabla y acciones -->
             <VBox spacing="10" styleClass="panel-card">
                 <padding>
                     <Insets top="14" right="14" bottom="14" left="14"/>
@@ -162,3 +161,4 @@
         </SplitPane>
     </center>
 </BorderPane>
+

@@ -51,6 +51,6 @@ public class PlanRepository {
     }
 
     public void insertar(PlanEntrenamiento plan) {
-        
+        planDAO.insertar(plan);
     }
 }

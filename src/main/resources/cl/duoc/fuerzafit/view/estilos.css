@@ -1,0 +1,137 @@
+.root-pane {
+    -fx-font-family: "Segoe UI", system-ui, sans-serif;
+    -fx-background-color: #12151c;
+    -fx-text-fill: #e6edf3;
+}
+
+.top-bar {
+    -fx-background-color: #181d27;
+    -fx-border-color: #273042;
+    -fx-border-width: 0 0 1 0;
+}
+
+.titulo-app {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.subtitulo-app {
+    -fx-font-size: 13px;
+    -fx-text-fill: #9aa7bd;
+}
+
+.badge-info {
+    -fx-background-color: #222b3a;
+    -fx-text-fill: #79c0ff;
+    -fx-padding: 4 10 4 10;
+    -fx-background-radius: 12;
+    -fx-font-size: 12px;
+}
+
+.panel-card {
+    -fx-background-color: #181d27;
+    -fx-background-radius: 8;
+}
+
+.subpanel-tipo {
+    -fx-background-color: #1f2634;
+    -fx-padding: 10;
+    -fx-background-radius: 6;
+    -fx-border-color: #2e394e;
+    -fx-border-radius: 6;
+}
+
+.seccion-titulo {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.subtitulo-tipo {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9ec5fe;
+}
+
+.label {
+    -fx-text-fill: #cbd5e1;
+}
+
+.text-field, .combo-box {
+    -fx-background-color: #10141b;
+    -fx-text-fill: #f1f5f9;
+    -fx-prompt-text-fill: #64748b;
+    -fx-border-color: #2c3648;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.button {
+    -fx-background-color: #242d3d;
+    -fx-text-fill: #e2e8f0;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #303c52;
+}
+
+.btn-primario {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.btn-primario:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.btn-peligro {
+    -fx-background-color: #7f1d1d;
+    -fx-text-fill: #fecaca;
+}
+
+.btn-peligro:hover {
+    -fx-background-color: #991b1b;
+}
+
+.table-view {
+    -fx-background-color: #10141b;
+    -fx-border-color: #273042;
+    -fx-table-cell-border-color: #1e2636;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #1f2634;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: #273042;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: #141923;
+    -fx-text-fill: #e2e8f0;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #181e29;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #1d4ed8;
+    -fx-text-fill: #ffffff;
+}
+
+.mensaje-estado {
+    -fx-text-fill: #93c5fd;
+    -fx-font-size: 12px;
+}
